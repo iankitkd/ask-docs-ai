@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 
-// import { AppProviders } from "@/components/providers/app-providers";
+import { AppProviders } from "@/components/providers/app-providers";
 import { APP_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const display = Space_Grotesk({
   variable: "--font-display",
@@ -32,11 +32,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", display.variable, mono.variable, "font-sans", inter.variable)}
+      suppressHydrationWarning
+      className={cn(
+        "h-full",
+        "antialiased",
+        display.variable,
+        mono.variable,
+        "font-sans",
+        inter.variable,
+      )}
     >
       <body className="min-h-full flex flex-col">
-        {children}
-        {/* <AppProviders>{children}</AppProviders> */}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
