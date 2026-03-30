@@ -2,18 +2,18 @@
 
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
+import { AuthProvider } from "@/components/providers/auth-provider";
 
 export function AppProviders({
   children,
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
     <NextThemesProvider attribute="class" defaultTheme="system" enableSystem>
-      <TooltipProvider>
+      <AuthProvider>
         {children}
         <Toaster position="top-right" richColors={true} />
-      </TooltipProvider>
+      </AuthProvider>
     </NextThemesProvider>
   );
 }
