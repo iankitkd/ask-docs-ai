@@ -1,9 +1,10 @@
 export type DocumentRecord = {
   id: string;
   name: string;
-  ownerId: string;
-  uploadedAt: string;
-  status: "ready" | "processing";
+  owner_id: string;
+  path: string;
+  uploaded_at: string;
+  status: "uploaded" | "ready" | "processing" | "failed";
   size: number;
-  pageCount: number;
+  page_count: number;
 };

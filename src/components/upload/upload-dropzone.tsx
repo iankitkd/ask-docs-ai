@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { uploadPdf } from "@/lib/api";
 import { DEFAULT_UPLOAD_LIMIT_MB } from "@/lib/constants";
 import { formatBytes } from "@/lib/utils";
 import { FileUp, LoaderCircle, UploadCloud } from "lucide-react";
@@ -17,6 +16,7 @@ import {
 } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
+import { set } from "zod/v4";
 
 const maxSizeBytes = DEFAULT_UPLOAD_LIMIT_MB * 1024 * 1024;
 
@@ -82,13 +82,31 @@ export default function UploadDropzone() {
     startTransition(async () => {
       try {
         simulateProgress();
-        // const { document } = await uploadPdf(selectedFile);
+
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+
         setProgress(100);
+
+        if (!res.ok || data.error || !data.docId) {
+          throw new Error(data.error || "Upload failed");
+        }
+
         toast.success("Upload complete", {
           description: `${selectedFile.name} is ready for chat.`,
         });
+
+        router.push(`/chat/${data.docId}`);
       } catch (error) {
         setProgress(0);
+        setSelectedFile(null);
         toast.error("Upload failed", {
           description:
             error instanceof Error ? error.message : "Please try again.",
