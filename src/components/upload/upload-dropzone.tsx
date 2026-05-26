@@ -16,7 +16,6 @@ import {
 } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
-import { set } from "zod/v4";
 
 const maxSizeBytes = DEFAULT_UPLOAD_LIMIT_MB * 1024 * 1024;
 
