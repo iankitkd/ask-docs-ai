@@ -2,12 +2,17 @@ import { loadPdf } from "@/lib/documents/pdfLoad";
 import { splitDocuments } from "@/lib/documents/chunk";
 import { supabaseWorker } from "@/lib/supabase/worker";
 import { SUPABASE_TABLE_NAME } from "@/lib/constants";
-import { storeDocumentEmbeddings } from "@/lib/documents/vectorStore";
+import { storeDocumentEmbeddings } from "@/lib/ai/vectorStore";
 
 export async function processDocument(docId: string, signedUrl: string) {
   const supabase = supabaseWorker;
 
   try {
+    await supabase
+      .from(SUPABASE_TABLE_NAME)
+      .update({ status: "processing" })
+      .eq("id", docId);
+
     // Download PDF from Supabase
     const response = await fetch(signedUrl);
 
@@ -30,6 +35,8 @@ export async function processDocument(docId: string, signedUrl: string) {
         ...chunk.metadata,
         documentId: docId,
         chunkIndex: index,
+        pageNumber:
+          chunk.metadata?.pageNumber ?? chunk.metadata?.loc?.pageNumber ?? null,
       },
     }));
 

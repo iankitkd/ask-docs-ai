@@ -8,12 +8,18 @@ export async function loadPdf(blob: Blob) {
 
   const result = await extractText(uint8Array);
 
-  return [
-    new Document({
-      pageContent: result.text[0],
-      metadata: {},
-    }),
-  ];
+  return result.text.map(
+    (pageContent, index) =>
+      new Document({
+        pageContent,
+        metadata: {
+          pageNumber: index + 1,
+          loc: {
+            pageNumber: index + 1,
+          },
+        },
+      }),
+  );
 }
 
 // import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";

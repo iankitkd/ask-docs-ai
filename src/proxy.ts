@@ -9,13 +9,16 @@ export async function proxy(req: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const pathname = req.nextUrl.pathname;
+
   const isAuthPage =
-    req.nextUrl.pathname.startsWith("/login") ||
-    req.nextUrl.pathname.startsWith("/signup");
+    pathname.startsWith("/login") || pathname.startsWith("/signup");
 
   const isProtectedRoute =
-    req.nextUrl.pathname.startsWith("/account") ||
-    req.nextUrl.pathname.startsWith("/dashboard");
+    pathname.startsWith("/account") ||
+    pathname.startsWith("/upload") ||
+    pathname.startsWith("/documents") ||
+    pathname.startsWith("/chat");
 
   // Not logged in - trying protected route
   if (!user && isProtectedRoute) {

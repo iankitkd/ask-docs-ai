@@ -9,9 +9,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export default async function page() {
-  const {data, error} = await getAllDocuments();
+  const { data, error } = await getAllDocuments();
 
-  if(error) {
+  if (error) {
     return redirect("/error");
   }
 
@@ -34,7 +34,7 @@ export default async function page() {
                 summaries, and seeing source citations.
               </p>
               <Button asChild className="mt-6">
-                <Link href="/dashboard/upload">Upload a PDF</Link>
+                <Link href="/upload">Upload a PDF</Link>
               </Button>
             </CardContent>
           </Card>
@@ -52,7 +52,7 @@ export default async function page() {
                     {document.name}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Uploaded {formatDate(document.uploaded_at)} 
+                    Uploaded {formatDate(document.uploaded_at)}
                     {/* •{" "} */}
                     {/* {formatBytes(document.size)} */}
                   </p>
@@ -60,7 +60,7 @@ export default async function page() {
               </div>
               <div className="flex items-center gap-2">
                 <Button asChild variant="secondary">
-                  <Link href={`/dashboard/chat/${document.id}`}>View</Link>
+                  <Link href={`/chat/${document.id}`}>View</Link>
                 </Button>
               </div>
             </CardContent>

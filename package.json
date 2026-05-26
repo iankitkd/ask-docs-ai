@@ -16,7 +16,7 @@
     "@langchain/openai": "^1.4.4",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.0",
-    "@trigger.dev/sdk": "4.4.5",
+    "@trigger.dev/sdk": "4.4.6",
     "axios": "^1.15.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@trigger.dev/build": "4.4.5",
+    "@trigger.dev/build": "4.4.6",
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -53,21 +53,21 @@ export function ProfileDropDown() {
 
         <DropdownMenuContent align="end" className="w-42 space-y-2">
           <DropdownMenuGroup>
-            <Link href="/dashboard/upload">
+            <Link href="/upload">
               <DropdownMenuItem className="cursor-pointer">
                 <FileUp />
                 Upload PDF
               </DropdownMenuItem>
             </Link>
 
-            <Link href="/dashboard/documents">
+            <Link href="/documents">
               <DropdownMenuItem className="cursor-pointer">
                 <Files />
                 My Documents
               </DropdownMenuItem>
             </Link>
 
-            <Link href="/dashboard/chat">
+            <Link href="/chat">
               <DropdownMenuItem className="cursor-pointer">
                 <MessageSquareText />
                 Chat

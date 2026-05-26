@@ -50,8 +50,6 @@ export default function UploadDropzone() {
   }
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
-    console.log(acceptedFiles, "files");
-
     if (acceptedFiles.length === 0) return;
 
     handleFile(acceptedFiles[0]);

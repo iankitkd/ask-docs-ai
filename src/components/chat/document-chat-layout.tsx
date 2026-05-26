@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { DocumentStatus } from "@/components/chat/document-status";
 import { PdfViewer } from "@/components/chat/pdf-viewer";
 import { ChatPanel } from "@/components/chat/chat-panel";
 
@@ -29,7 +28,6 @@ export function DocumentChatLayout({ document, pdfUrl }: Props) {
         <div className="flex items-center justify-between p-3">
           <div className="min-w-0">
             <h1 className="truncate font-medium">{document.name}</h1>
-            {/* <DocumentStatus status={document.status} /> */}
           </div>
 
           <div className="flex gap-2">
